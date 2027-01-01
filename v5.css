@@ -753,3 +753,30 @@ body>footer .muted{font-size:14px}
   scale:1!important;
  }
 }
+
+/* Black Tattoo: enquadramento completo e destaque em largura total no celular. */
+@media (max-width:680px){
+ #public .promo-images .work.promo-featured,
+ #public .promo-images .work:first-child{grid-column:1/-1!important;grid-row:1!important;width:100%!important;max-width:none!important;justify-self:stretch!important;}
+ #public .promo-images .work.promo-featured .photo-wrap,
+ #public .promo-images .work:first-child .photo-wrap{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:0 18px 38px #0009,0 8px 28px #8d4cb52e!important;}
+ #public .promo-images .work.promo-featured .photo-wrap img,
+ #public .promo-images .work:first-child .photo-wrap img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;scale:1!important;}
+}
+
+
+/* Desktop editorial refinement: smaller visual scale and a floating hero portrait.
+   Mobile Black Tattoo correction above remains unchanged. */
+@media (min-width: 961px) {
+ #public .hero { min-height: min(690px, calc(100svh - 88px)); gap: 5%; padding-block: 30px 42px; }
+ #public .hero-copy { padding-block: 32px; }
+ #public .hero-copy h1 { font-size: clamp(4.4rem, 7.1vw, 7.5rem); line-height: .91; }
+ #public .hero-tagline { font-size: clamp(1.2rem, 1.9vw, 1.85rem); }
+ #public .hero-picture { width: min(100%, 490px); height: clamp(360px, 35vw, 525px); max-height: none; min-height: 0; margin: 0 auto; overflow: visible; }
+ #public .hero-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; border: 0!important; outline: 0!important; border-radius: 34px 74px 34px 74px!important; filter: saturate(1.02) contrast(1.025) brightness(1.035); box-shadow: 0 24px 45px -18px #000d, 0 43px 90px -24px #000c, 0 18px 65px -28px #a36cce77!important; }
+ #public .hero-picture::before { inset: -20px!important; border: 0!important; outline: 0!important; border-radius: 60px!important; background: radial-gradient(ellipse at center,#8e54b048 0%,#63377924 45%,transparent 74%)!important; filter: blur(27px)!important; box-shadow: none!important; }
+ #public .hero-picture::after { border: 0!important; outline: 0!important; border-radius: 34px 74px 34px 74px!important; background: linear-gradient(180deg,transparent 70%,#10091b22)!important; }
+ #public .section h2 { font-size: clamp(2.5rem, 4vw, 4.35rem); }
+ #public .section { padding-top: clamp(54px,4.5vw,76px); padding-bottom: clamp(54px,4.5vw,76px); }
+ #public .gallery .photo-wrap, #public .jewel-grid .photo-wrap { box-shadow: 0 12px 32px -14px #000b; }
+}
