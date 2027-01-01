@@ -749,3 +749,16 @@ body>footer .muted{font-size:14px}
  #public .gallery,#public .jewel-grid{gap:22px 16px}
  #public .about-frame{height:min(515px,44vw)}
 }
+
+/* Refinamento exclusivo para desktop: Piercing & Joias / Detalhes que transformam.
+   Mantem grade, ordem, animacoes e todos os estilos mobile existentes. */
+@media (min-width: 961px) {
+  #public .jewelry .section-head { margin-bottom: 28px; gap: 18px; }
+  #public .jewelry .section-head h2 { font-size: clamp(2.65rem, 3.65vw, 4.1rem) !important; line-height: .98; }
+  #public .jewelry .section-head > p { font-size: clamp(.91rem, 1vw, .98rem); line-height: 1.65; max-width: 340px; }
+  #public .jewelry .eyebrow { margin-bottom: 13px; }
+  #public .jewelry .jewel-grid { gap: 19px 15px; max-width: 1090px; margin-inline: auto; }
+  #public .jewelry .jewel-grid .work .photo-wrap { border-radius: 20px 8px 20px 8px; box-shadow: 0 17px 34px -14px #000c, 0 13px 29px -24px #bd83e388; }
+  #public .jewelry .jewel-grid .work span.work-caption { font-size: clamp(1.03rem, 1.38vw, 1.3rem); padding-top: 9px; }
+  #public .jewelry .jewel-grid .product-note { font-size: .74rem; line-height: 1.55; }
+}
