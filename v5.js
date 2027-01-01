@@ -1,18 +1,18 @@
 'use strict';
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>Array.from(p.querySelectorAll(s));
-const img=(n)=>'assets/img/'+n+'.webp';
+const img=(n)=>''+n+'.webp';
 const initial={
  gallery:[['dragao','Dragão com chamas vermelhas'],['peito','Letras góticas no peito'],['perna','Lettering na perna'],['braco','Lettering no antebraço'],['rosas','Rosas e borboletas']].map(([n,title])=>({id:n,title,src:img(n)})),
  products:[['daith1','Joia dourada com pedras'],['daith2','Joia de serpente'],['daith3','Argola com flores de pedras'],['septo','Piercing no septo'],['labio','Piercing abaixo do lábio']].map(([n,title])=>({id:n,title,src:img(n),type:'Referência de aplicação',material:'',size:'',price:'',status:'Consultar disponibilidade'})),
  services:[{id:'tattoo',title:'Tatuagem',price:'Sob consulta',desc:'Personalizada de acordo com tamanho, região e detalhes.'},{id:'piercing',title:'Body piercing',price:'Sob consulta',desc:'Escolha da região e da joia com orientação.'},{id:'jewels',title:'Joias',price:'Sob consulta',desc:'Consulte os modelos e a disponibilidade.'}],
  hero:'Tatuagem, body piercing e joias. Cada detalhe pensado para a sua pele, seu estilo e sua história.',
  about:'Trabalho com tatuagens, body piercing e joias em Ibirité. Acredito que cada detalhe é uma forma de expressar sua personalidade. Quero que você se sinta à vontade e confiante em cada etapa, da escolha até o resultado final.',
- promoTitle:'Promoções e condições',promoCopy:'Confira as artes da campanha Black Tattoo. Consulte as condições e a disponibilidade atual diretamente com a Rapha.',promoActive:true,promoImages:['assets/img/p3.webp','assets/img/p1.webp','assets/img/p2.webp']
+ promoTitle:'Promoções e condições',promoCopy:'Confira as artes da campanha Black Tattoo. Consulte as condições e a disponibilidade atual diretamente com a Rapha.',promoActive:true,promoImages:['p3.webp','p1.webp','p2.webp']
 };
 const model=initial;
 // Bound booking text and allow only known local asset URLs.
 const bounded=(v,max=250)=>typeof v==='string'?v.trim().slice(0,max):'';
-const safeImage=src=>typeof src==='string'&&src.length<=1_200_000&&(/^(assets\/img\/[a-z0-9-]+\.(?:png|webp|jpg))$/i.test(src)||/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src))?src:'assets/img/favicon.png';
+const safeImage=src=>typeof src==='string'&&src.length<=1_200_000&&(/^([a-z0-9-]+\.(?:png|webp|jpg))$/i.test(src)||/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(src))?src:'favicon.png';
 let toastTimeout;function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>t.hidden=true,3000)}
 function E(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el}
 function B(txt,cls,fn){const b=E('button',cls,txt);b.type='button';b.addEventListener('click',fn);return b}
@@ -37,8 +37,8 @@ function renderPublic(){
  renderPortfolio();
  $('#jewels').replaceChildren(...model.products.map((x,i)=>{let item=workCard(x,model.products,i);let p=E('small','product-note',[x.type,x.price,x.status].filter(Boolean).join(' · '));item.append(p);return item}));
  $('#promo').hidden=!model.promoActive||!model.promoTitle;$('#promo-title').textContent=model.promoTitle;$('#promo-copy').textContent=model.promoCopy;
- const promoImages=$('#promo-images'); if(promoImages){const names={'assets/img/p1.webp':'Tatuagens delicadas','assets/img/p3.webp':'Black Tattoo — Rapha Natalie','assets/img/p2.webp':'Fechamentos'};const items=[...(model.promoImages||[])].sort((a,b)=>Number(b==='assets/img/p3.webp')-Number(a==='assets/img/p3.webp')).map(src=>({title:names[src]||'Arte promocional',src,promo:true}));promoImages.replaceChildren(...items.map((item,i)=>{const card=workCard(item,items,i);if(item.src==='assets/img/p3.webp')card.classList.add('promo-featured');else if(['assets/img/p1.webp','assets/img/p2.webp'].includes(item.src))card.classList.add('promo-offer');return card}))};
- const target=$('#service-strip'); if(target){target.replaceChildren(...model.services.map(x=>{let card=E('article','service-tile service-editorial'),media=E('div','service-image'),body=E('div','service-body');const ref={tattoo:model.gallery[0]?.src,piercing:model.products.find(p=>p.id==='septo')?.src,jewels:model.products[0]?.src}[x.id];const sample=image(ref||'assets/img/rapha-retrato.webp','Referência de '+x.title);media.append(sample);const serviceName={tattoo:'Tatuagem',piercing:'Piercing',jewels:'Joia'}[x.id];const browse=B('Consultar horário','service-cta',()=>{bookingService.value=serviceName||'Tatuagem';bookingService.dispatchEvent(new Event('change'));$('#booking-result').hidden=true;$('#booking-form').hidden=false;bookingStep(1);fromTrigger($('#booking'),browse)});body.append(E('h3','',x.title),E('p','',x.desc),E('strong','',x.price),browse);card.append(media,body);return card}))}
+ const promoImages=$('#promo-images'); if(promoImages){const names={'p1.webp':'Tatuagens delicadas','p3.webp':'Black Tattoo — Rapha Natalie','p2.webp':'Fechamentos'};const items=[...(model.promoImages||[])].sort((a,b)=>Number(b==='p3.webp')-Number(a==='p3.webp')).map(src=>({title:names[src]||'Arte promocional',src,promo:true}));promoImages.replaceChildren(...items.map((item,i)=>{const card=workCard(item,items,i);if(item.src==='p3.webp')card.classList.add('promo-featured');else if(['p1.webp','p2.webp'].includes(item.src))card.classList.add('promo-offer');return card}))};
+ const target=$('#service-strip'); if(target){target.replaceChildren(...model.services.map(x=>{let card=E('article','service-tile service-editorial'),media=E('div','service-image'),body=E('div','service-body');const ref={tattoo:model.gallery[0]?.src,piercing:model.products.find(p=>p.id==='septo')?.src,jewels:model.products[0]?.src}[x.id];const sample=image(ref||'rapha-retrato.webp','Referência de '+x.title);media.append(sample);const serviceName={tattoo:'Tatuagem',piercing:'Piercing',jewels:'Joia'}[x.id];const browse=B('Consultar horário','service-cta',()=>{bookingService.value=serviceName||'Tatuagem';bookingService.dispatchEvent(new Event('change'));$('#booking-result').hidden=true;$('#booking-form').hidden=false;bookingStep(1);fromTrigger($('#booking'),browse)});body.append(E('h3','',x.title),E('p','',x.desc),E('strong','',x.price),browse);card.append(media,body);return card}))}
 }
 $('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();$('#prev-img').click()}else if(e.key==='ArrowRight'){e.preventDefault();$('#next-img').click()}});
 $('#prev-img').addEventListener('click',()=>{lightIndex=(lightIndex-1+activeGallery.length)%activeGallery.length;updateLight()});$('#next-img').addEventListener('click',()=>{lightIndex=(lightIndex+1)%activeGallery.length;updateLight()});
@@ -110,10 +110,10 @@ function setupAtmosphere(){
    if(section.hidden)continue;section.classList.add('ambient-section');
    const layer=E('div','ink-ambient');layer.setAttribute('aria-hidden','true');
    const motif=motifs[i%motifs.length],art=E('img','flash-art flash-'+motif+(i%2?' flash-left':' flash-right'));
-   art.src='assets/img/flash-'+motif+'.webp';art.alt='';art.decoding='async';art.loading=i===0?'eager':'lazy';art.width=760;art.height=760;
-   if(i===1||i===5){const ribbon=E('div','flash-ribbon'),track=E('div','flash-ribbon-track');for(let n=0;n<2;n++){const set=E('div','flash-ribbon-set');for(let j=0;j<4;j++){const design=E('img');design.src='assets/img/flash-trail.webp';design.alt='';design.loading='lazy';design.decoding='async';set.append(design)}track.append(set)}ribbon.append(track);layer.append(ribbon)}
+   art.src='flash-'+motif+'.webp';art.alt='';art.decoding='async';art.loading=i===0?'eager':'lazy';art.width=760;art.height=760;
+   if(i===1||i===5){const ribbon=E('div','flash-ribbon'),track=E('div','flash-ribbon-track');for(let n=0;n<2;n++){const set=E('div','flash-ribbon-set');for(let j=0;j<4;j++){const design=E('img');design.src='flash-trail.webp';design.alt='';design.loading='lazy';design.decoding='async';set.append(design)}track.append(set)}ribbon.append(track);layer.append(ribbon)}
    layer.append(art);
-   if([0,1,2,3,4,5,6,7].includes(i)){const extra=E('img','flash-secondary '+(i%2?'secondary-right':'secondary-left'));extra.src='assets/img/flash-butterfly.webp';extra.alt='';extra.loading='lazy';extra.decoding='async';extra.width=760;extra.height=570;layer.append(extra)}
+   if([0,1,2,3,4,5,6,7].includes(i)){const extra=E('img','flash-secondary '+(i%2?'secondary-right':'secondary-left'));extra.src='flash-butterfly.webp';extra.alt='';extra.loading='lazy';extra.decoding='async';extra.width=760;extra.height=570;layer.append(extra)}
    const ink=E('canvas','tattoo-trace');ink.setAttribute('aria-hidden','true');layer.prepend(ink);const nib=E('i','ink-nib');layer.append(nib);section.prepend(layer);
  }
  if('IntersectionObserver' in window){const ambientObserver=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('ink-visible',e.isIntersecting)},{rootMargin:'100px 0px'});sections.forEach(s=>ambientObserver.observe(s))}
@@ -122,7 +122,7 @@ function setupAtmosphere(){
 // Bend the actual rose-and-thorn artwork along a continuous alternating curve.
 // Rasterize only once per size; scrolling merely reveals the already-rendered art.
 function setupVineTrace(sections){
- const vine=new Image();vine.src='assets/img/flash-vine.webp';vine.decoding='async';let queued=false;
+ const vine=new Image();vine.src='flash-vine.webp';vine.decoding='async';let queued=false;
  const traces=sections.map((section,i)=>({section,i,canvas:$('.tattoo-trace',section)})).filter(x=>x.canvas);
  function paint(item){
   const {section,canvas,i}=item,w=section.clientWidth,h=section.clientHeight;if(item.w===w&&item.h===h)return;
