@@ -1,0 +1,12 @@
+VERSÃO PREMIUM MOBILE — 01/01/2027
+
+- Corrigida grade de tatuagens e joias no celular (duas colunas equilibradas).
+- Campanha Black Tattoo sem moldura vazia; imagem principal centralizada e ofertas alinhadas.
+- Seção Sobre: título antes da foto no celular; texto depois da foto.
+- Tipografia, navegação, rodapé e botões flutuantes mais compactos.
+- Ajustes discretos de tamanho no desktop; preservadas animações e funcionalidades.
+- Prévia de compartilhamento: capa-link.jpg 1200x630 + Open Graph/Twitter.
+- Cache de CSS e JS atualizado para v=68.
+
+Para publicar: envie todos os arquivos e pastas deste diretório à RAIZ do repositório Rapha-Natalie.
+O preview do WhatsApp pode demorar a atualizar devido ao cache da plataforma.

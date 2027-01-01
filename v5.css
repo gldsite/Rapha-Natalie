@@ -645,3 +645,63 @@ body>footer .footer-brand{font-size:30px}
 body>footer>a{font-size:15px;font-weight:600}
 body>footer .muted{font-size:14px}
 @media(max-width:680px){body>footer{font-size:14px}body>footer .footer-brand{font-size:27px}body>footer>a{font-size:14px}body>footer .muted{font-size:13px}}
+
+/* Premium responsive refinements — 2027-01-01. Existing desktop layout and animations preserved. */
+@media(min-width:681px){
+ #public .section{padding-top:clamp(54px,5vw,82px);padding-bottom:clamp(54px,5vw,82px)}
+ #public .section h2{font-size:clamp(2.65rem,4.5vw,4.7rem)}
+ #public .gallery,#public .jewel-grid{gap:22px 17px}
+ #public .promo-images{max-width:950px;gap:18px}
+ #public .about-frame{height:min(520px,47vw)}
+}
+@media(max-width:680px){
+ html,body{max-width:100%;overflow-x:clip}
+ #public .section{padding:43px max(19px,5vw) 49px}
+ #public .section-head{margin-bottom:20px}
+ #public .section h2{font-size:clamp(2.45rem,9.3vw,3.5rem);line-height:1.04;overflow-wrap:normal}
+ #public .section-head>p,#public .promo>p:not(.eyebrow){font-size:.93rem;line-height:1.65}
+ .header .brand-logo img{width:51px;height:51px}
+ .header .pill{font-size:.82rem;padding:11px 15px;min-height:43px}
+ .header nav .native-nav-track{gap:10px;padding:2px 8px 5px}
+ .header nav a{font-size:1rem;padding:7px 5px 9px;white-space:nowrap}
+ .header nav,.header nav.nav-carousel{min-width:0;max-width:100%}
+ #public .hero h1{font-size:clamp(4.1rem,15vw,5.9rem)}
+ #public .hero-picture{max-height:440px}
+ #public .services{padding-top:48px}
+ #public .services .section-head h2{font-size:clamp(2.55rem,9.4vw,3.5rem)}
+ #public .gallery,#public .jewel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-items:start}
+ #public #gallery .work:nth-child(n),#public #jewels .work:nth-child(n){grid-column:auto;grid-row:auto;margin:0;width:100%;min-width:0;justify-self:stretch}
+ #public #gallery .work:last-child:nth-child(odd),#public #jewels .work:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
+ #public #gallery .work .photo-wrap,#public #jewels .work .photo-wrap{aspect-ratio:1;height:auto;max-height:none;border-radius:15px;overflow:hidden}
+ #public #gallery .work .photo-wrap img,#public #jewels .work .photo-wrap img{width:100%;height:100%;object-fit:cover}
+ #public #gallery .work .work-caption,#public #jewels .work .work-caption{font-size:clamp(.92rem,3.6vw,1.1rem);line-height:1.28;padding:9px 1px 0;text-wrap:balance}
+ #public #jewels .product-note{font-size:.69rem;line-height:1.45}
+ #public .promo{padding-top:45px;padding-bottom:51px}
+ #public .promo h2{font-size:clamp(2.7rem,10vw,3.7rem);max-width:11ch;margin-inline:auto}
+ #public .promo-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;max-width:460px;margin:24px auto 23px;align-items:start}
+ #public .promo-images .work:nth-child(n),#public .promo-images .work:first-child{grid-column:auto;grid-row:auto;width:100%;margin:0;justify-self:stretch;min-width:0}
+ #public .promo-images .work:first-child{grid-column:1/-1;width:min(66%,240px);justify-self:center}
+ #public .promo-images .photo-wrap,#public .promo-images .work.promo-featured .photo-wrap{height:auto;aspect-ratio:4/5;background:transparent;border-radius:16px;overflow:hidden;padding:0}
+ #public .promo-images .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transform:none}
+ #public .promo-images .work.promo-featured .photo-wrap img{object-fit:contain;background:#1b1125}
+ #public .promo-images .work-caption{font-size:clamp(.88rem,3.4vw,1.03rem);line-height:1.3;padding:8px 0 0;text-align:center;justify-content:center;text-wrap:balance}
+ #public .promo-contact{margin-top:10px}
+ #public .about{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ #public .about .about-copy-block{display:contents}
+ #public .about .about-intro{order:0;margin-bottom:19px;text-align:center}
+ #public .about .about-intro h2{font-size:clamp(2.75rem,10.5vw,3.8rem);line-height:1.03}
+ #public .about .about-frame{order:1;width:min(100%,390px);height:auto;aspect-ratio:4/4.3;margin:0 auto 19px;border-radius:22px;overflow:hidden}
+ #public .about .about-frame img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+ #public .about #about-copy{order:2;margin:0 0 12px;font-size:.96rem;line-height:1.75;text-align:left}
+ #public .about .underlink{order:3;align-self:flex-start;margin:0}
+ #public .closing{padding:65px 22px}
+ #public .closing h2{font-size:clamp(3.3rem,11vw,4.7rem)}
+ .social-float{right:11px;bottom:max(18px,env(safe-area-inset-bottom));gap:9px}
+ .social-float .social-button{width:41px;height:41px;padding:8px}
+ .social-float .social-button svg{width:23px;height:23px}
+ body>footer{display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:28px 20px 34px;overflow-wrap:anywhere}
+ body>footer .footer-brand{font-size:1.55rem;gap:10px}
+ body>footer .footer-brand img{width:49px;height:49px}
+ body>footer p,body>footer a{margin:0;max-width:calc(100% - 48px)}
+}
+@media(max-width:370px){#public .section{padding-inline:15px}.header .pill{padding:10px 12px;font-size:.77rem}#public .gallery,#public .jewel-grid{gap:16px 9px}}
