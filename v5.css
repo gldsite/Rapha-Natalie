@@ -722,61 +722,30 @@ body>footer .muted{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){#public .scroll-enter{transition:none!important;transform:none!important;opacity:1!important}}
 
-/* Correção pontual Black Tattoo — mobile: foto integral na largura das duas ofertas. */
-@media (max-width:680px){
- #public .promo-images .work:first-child{
-  grid-column:1/-1;
-  grid-row:1;
-  width:100%;
-  max-width:100%;
-  justify-self:stretch;
- }
- #public .promo-images .work:first-child .photo-wrap{
-  width:100%;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:auto!important;
-  padding:0!important;
-  overflow:hidden!important;
-  border-radius:18px!important;
-  background:transparent!important;
- }
- #public .promo-images .work:first-child .photo-wrap img{
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  max-height:none!important;
-  aspect-ratio:auto!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  transform:none!important;
-  scale:1!important;
- }
-}
 
-/* Black Tattoo: enquadramento completo e destaque em largura total no celular. */
+/* Ajuste final solicitado: somente mobile reorganiza promocoes; desktop conserva grade. */
 @media (max-width:680px){
- #public .promo-images .work.promo-featured,
- #public .promo-images .work:first-child{grid-column:1/-1!important;grid-row:1!important;width:100%!important;max-width:none!important;justify-self:stretch!important;}
+ #public .promo-images{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 11px!important;max-width:470px!important;margin:22px auto 25px!important;align-items:start!important}
+ #public .promo-images .work.promo-featured{grid-column:1/-1!important;grid-row:1!important;width:min(76%,315px)!important;max-width:100%!important;justify-self:center!important;margin:0!important}
+ #public .promo-images .work.promo-offer{grid-column:auto!important;grid-row:2!important;width:100%!important;min-width:0!important;margin:0!important;justify-self:stretch!important}
  #public .promo-images .work.promo-featured .photo-wrap,
- #public .promo-images .work:first-child .photo-wrap{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:0 18px 38px #0009,0 8px 28px #8d4cb52e!important;}
+ #public .promo-images .work.promo-offer .photo-wrap{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;padding:0!important;border:0!important;border-radius:17px!important;overflow:hidden!important;background:transparent!important;box-shadow:0 15px 34px -13px #000e,0 12px 27px -19px #ad72d388!important}
  #public .promo-images .work.promo-featured .photo-wrap img,
- #public .promo-images .work:first-child .photo-wrap img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;scale:1!important;}
+ #public .promo-images .work.promo-offer .photo-wrap img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;scale:1!important;filter:none!important}
+ #public .promo-images .work .work-caption{font-size:clamp(.84rem,3.3vw,1rem)!important;text-align:center!important;justify-content:center!important;padding:8px 0 0!important}
 }
-
-
-/* Desktop editorial refinement: smaller visual scale and a floating hero portrait.
-   Mobile Black Tattoo correction above remains unchanged. */
-@media (min-width: 961px) {
- #public .hero { min-height: min(690px, calc(100svh - 88px)); gap: 5%; padding-block: 30px 42px; }
- #public .hero-copy { padding-block: 32px; }
- #public .hero-copy h1 { font-size: clamp(4.4rem, 7.1vw, 7.5rem); line-height: .91; }
- #public .hero-tagline { font-size: clamp(1.2rem, 1.9vw, 1.85rem); }
- #public .hero-picture { width: min(100%, 490px); height: clamp(360px, 35vw, 525px); max-height: none; min-height: 0; margin: 0 auto; overflow: visible; }
- #public .hero-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; border: 0!important; outline: 0!important; border-radius: 34px 74px 34px 74px!important; filter: saturate(1.02) contrast(1.025) brightness(1.035); box-shadow: 0 24px 45px -18px #000d, 0 43px 90px -24px #000c, 0 18px 65px -28px #a36cce77!important; }
- #public .hero-picture::before { inset: -20px!important; border: 0!important; outline: 0!important; border-radius: 60px!important; background: radial-gradient(ellipse at center,#8e54b048 0%,#63377924 45%,transparent 74%)!important; filter: blur(27px)!important; box-shadow: none!important; }
- #public .hero-picture::after { border: 0!important; outline: 0!important; border-radius: 34px 74px 34px 74px!important; background: linear-gradient(180deg,transparent 70%,#10091b22)!important; }
- #public .section h2 { font-size: clamp(2.5rem, 4vw, 4.35rem); }
- #public .section { padding-top: clamp(54px,4.5vw,76px); padding-bottom: clamp(54px,4.5vw,76px); }
- #public .gallery .photo-wrap, #public .jewel-grid .photo-wrap { box-shadow: 0 12px 32px -14px #000b; }
+/* Desktop: refinamento sutil de escala, sem mudar ordem nem colunas das promocoes. */
+@media (min-width:961px){
+ #public .hero{min-height:min(700px,calc(100svh - 88px));padding-block:26px 38px}
+ #public .hero-copy h1{font-size:clamp(4.4rem,7vw,7.6rem)!important;line-height:.92}
+ #public .hero-tagline{font-size:clamp(1.25rem,1.95vw,1.9rem)}
+ #public .hero-picture{width:min(100%,490px);height:clamp(365px,36vw,520px);min-height:0;max-height:none;margin-inline:auto;overflow:visible}
+ #public .hero-picture img{width:100%;height:100%;object-fit:cover;object-position:center 34%;border:0!important;outline:0!important;border-radius:32px 70px 32px 70px!important;filter:saturate(.98) contrast(1.03) brightness(1.02);box-shadow:0 25px 54px -20px #000d,0 45px 88px -30px #000c,0 15px 55px -30px #b47ce777!important}
+ #public .hero-picture::before{inset:-17px!important;border:0!important;outline:0!important;border-radius:55px!important;background:radial-gradient(ellipse at center,#9660b044 0%,#69408022 44%,transparent 74%)!important;filter:blur(25px)!important;box-shadow:none!important}
+ #public .hero-picture::after{border:0!important;outline:0!important;border-radius:32px 70px 32px 70px!important;background:linear-gradient(180deg,transparent 74%,#10091b22)!important}
+ #public .section{padding-top:clamp(52px,4.6vw,76px);padding-bottom:clamp(52px,4.6vw,76px)}
+ #public .section h2{font-size:clamp(2.6rem,4vw,4.4rem)!important}
+ #public .services .service-tile{min-height:190px;padding:26px 22px}
+ #public .gallery,#public .jewel-grid{gap:22px 16px}
+ #public .about-frame{height:min(515px,44vw)}
 }
