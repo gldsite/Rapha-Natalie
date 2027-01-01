@@ -721,3 +721,35 @@ body>footer .muted{font-size:14px}
  #public .promo-images .work:hover .photo-wrap img{transform:none!important}
 }
 @media (prefers-reduced-motion:reduce){#public .scroll-enter{transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Correção pontual Black Tattoo — mobile: foto integral na largura das duas ofertas. */
+@media (max-width:680px){
+ #public .promo-images .work:first-child{
+  grid-column:1/-1;
+  grid-row:1;
+  width:100%;
+  max-width:100%;
+  justify-self:stretch;
+ }
+ #public .promo-images .work:first-child .photo-wrap{
+  width:100%;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:18px!important;
+  background:transparent!important;
+ }
+ #public .promo-images .work:first-child .photo-wrap img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  scale:1!important;
+ }
+}
