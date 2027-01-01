@@ -762,3 +762,56 @@ body>footer .muted{font-size:14px}
   #public .jewelry .jewel-grid .work span.work-caption { font-size: clamp(1.03rem, 1.38vw, 1.3rem); padding-top: 9px; }
   #public .jewelry .jewel-grid .product-note { font-size: .74rem; line-height: 1.55; }
 }
+
+/* Piercing & Joias: mesma composição editorial do cabeçalho do portfólio.
+   Exclusivo desktop; mantém galeria, animações e mobile intactos. */
+@media (min-width: 961px) {
+  #public #joias .section-head {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: left;
+    gap: 24px;
+    width: 100%;
+    max-width: 1090px;
+    margin: 0 auto 40px;
+  }
+  #public #joias .section-head > div {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  #public #joias .section-head .eyebrow {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #public #joias .section-head h2 {
+    font-size: clamp(2.6rem, 4vw, 4.4rem) !important;
+    line-height: .99;
+    text-align: left;
+  }
+  #public #joias .section-head > p {
+    flex: 0 1 360px;
+    width: auto;
+    max-width: 360px;
+    margin: 0;
+    text-align: left;
+    line-height: 1.7;
+  }
+  #public #joias .jewel-layout {
+    width: 100%;
+    max-width: 1090px;
+    margin-inline: auto;
+  }
+  #public #joias .jewel-grid {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  #public #joias .section-head::after {
+    left: 0;
+    transform: none;
+  }
+}
